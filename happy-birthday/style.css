@@ -1,0 +1,108 @@
+body {
+    background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3BqN2pkejY3aTV0MDBsYjExaDJsc3N0YnhiNHV3dzFpbGoyY245cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/udS4WxeXKkzoFkKR2z/giphy.gif");
+    /*background-size: cover;*/
+    }
+.H1{
+    text-shadow: 5px 5px 10px purple;
+    color: white;
+    text-align: center;
+    font-size: 50px;
+    font-family: 'MedievalSharp', cursive;
+}
+img{
+    margin-left: auto;
+    margin-right: auto;
+    width: 150px;
+    border: pink solid 5px;
+    border-radius:50%;
+    display: block;
+}
+.div1{
+    text-align:center;
+    font-family: 'Indie Flower', cursive;
+    font-size:25px;
+    color:white;
+    text-shadow: 5px 5px 10px purple;
+}
+#imag1{
+    width:300px;
+    border-radius:25px;
+    border:pink solid 5px;
+}
+.div2{
+    background-image: url("https://bpic.588ku.com/illus_water_img/21/01/21/cc1edc9382b882fc297837ac2bddf9b4.jpg");
+    width:600px;
+    height:400px;
+    border-radius:20px;
+    margin-top:0px;
+    margin-left:auto;
+    margin-right:auto;
+    background-size: cover;
+}
+.div2:hover{
+    transform: scale(1.1);
+    transition: all 0.3s;
+    background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN3BqN2pkejY3aTV0MDBsYjExaDJsc3N0YnhiNHV3dzFpbGoyY245cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/sqsu5oAsr0EQD2j1Nk/giphy.gif");
+}
+p{
+    text-align:center;
+    font-family: 'Indie Flower', cursive;
+    font-size:50px;
+    color:white;
+    text-shadow: 5px 5px 10px purple;
+}
+.imag3{
+    background-image:url("https://pic.616pic.com/bg_w1180/00/06/32/7PGLxKavWe.jpg!/fw/1120");
+    width: 600px;
+    height:400px;
+    border-radius:20px;
+    margin-top:20px;
+    margin-left:auto;
+    margin-right:auto;
+    background-size:cover;
+}
+.imag3:hover{
+    transform:scale(1.1);
+    transtion:all 0.3s;
+    background-image: url("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aGFxbHIwdjN1cjNzdjh1YmJldWc3OXAwdTl3N2xlcW1na2h1dG5jbyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Im6d35ebkCIiGzonjI/giphy.gif");
+}
+.imag4{
+    background-image: url("https://www.2008php.com/2023_Website_appreciate/2023-10-20/20231020155611.jpg");
+    width:600px;
+    height:400px;
+    border-radius:20px;
+    margin-top:20px;
+    margin-left:auto;
+    margin-right:auto;
+    background-size:cover;
+    box-shadow: inset;
+}
+.imag4:hover{
+    transform:scale(1.1);
+    transition:all 0.3s;
+    background-image:url("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cmF0YWR4dmNlMzZuNWE5dzJjNHY0bGN6Nzh6NGR1b2FoOXpid3FpNCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qqy2LJ11rh8S0BC6BA/giphy.gif");
+}
+.imag5{
+    background-image:url("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aXFoYWtla295Y29mM3VoZXFxMm5hajQyOHIycjQxbXRwbjBxZ3ltMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/26u4lwog9FVOxUGiI/giphy.gif");
+    width:600px;
+    height:300px;
+    border-radius:20px;
+    margin-top:20px;
+    margin-left:auto;
+    margin-right:auto;
+    background-size:cover;
+}
+.btn{
+    display:block;
+    margin:20px auto;
+    padding:10px 20px;
+    font-family: 'Indie Flower', cursive;
+    font-size:20px;
+    background-color: aqua;
+    border:pink solid 3px;
+    border-radius:20px;
+}
+.btn:hover{
+    background-color: lightgreen;
+    cursor:pointer;
+}

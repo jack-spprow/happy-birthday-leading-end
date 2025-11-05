@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Heart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 星空背景 */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 爱心容器 */
+        .heart-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 爱心样式 */
+        .heart {
+            position: relative;
+            width: 150px;
+            height: 140px;
+            animation: heartbeat 1.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 75px;
+            height: 120px;
+            border-radius: 100px 100px 0 0;
+            background: linear-gradient(135deg, #ff6b8b, #ff2d95);
+            box-shadow: 0 0 30px rgba(255, 107, 139, 0.8),
+                        0 0 60px rgba(255, 45, 149, 0.5);
+        }
+
+        .heart:before {
+            left: 75px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* 爱心中心光点 */
+        .heart .glow {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            top: 50px;
+            left: 55px;
+            filter: blur(8px);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(0.95); }
+        }
+
+        /* 飘落的粒子 */
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="heart-container">
+        <div class="heart">
+            <div class="glow"></div>
+        </div>
+    </div>
+
+    <script>
+        // 创建星空背景
+        function createStars() {
+            const starsContainer = document.querySelector('.stars');
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // 随机位置和大小
+                const size = Math.random() * 2 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 创建飘落粒子
+        function createParticles() {
+            const particleCount = 50;
+            const heart = document.querySelector('.heart');
+            
+            setInterval(() => {
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // 随机属性
+                    const size = Math.random() * 4 + 1;
+                    const color = `rgba(255, ${100 + Math.random() * 155}, ${150 + Math.random() * 105}, 0.8)`;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.background = color;
+                    particle.style.left = `${50 + (Math.random() * 100 - 50)}px`; // 爱心周围
+                    particle.style.top = `${50 + (Math.random() * 100 - 50)}px`;
+                    
+                    heart.appendChild(particle);
+                    
+                    // 动画和移除
+                    setTimeout(() => {
+                        particle.style.transition = `all 3s ease-out`;
+                        particle.style.transform = `translateY(300px) translateX(${Math.random() * 100 - 50}px)`;
+                        particle.style.opacity = '0';
+                        
+                        setTimeout(() => particle.remove(), 3000);
+                    }, 10);
+                }
+            }, 2000);
+        }
+
+        // 爱心颜色渐变动画
+        function animateHeartColor() {
+            const heartParts = document.querySelectorAll('.heart:before, .heart:after');
+            const hues = [
+                ['#ff6b8b', '#ff2d95'],    // 粉色系
+                ['#ff9a8b', '#ff6a6a'],    // 橙红系
+                ['#ffc3a0', '#ffafbd'],    // 暖色系
+                ['#d4fc79', '#96e6a1'],    // 亮绿系
+                ['#84fce3', '#8fd3f4']     // 亮蓝系
+            ];
+            
+            setInterval(() => {
+                const [start, end] = hues[Math.floor(Math.random() * hues.length)];
+                heartParts.forEach(part => {
+                    part.style.background = `linear-gradient(135deg, ${start}, ${end})`;
+                    part.style.boxShadow = `0 0 30px ${start}80, 0 0 60px ${end}50`;
+                });
+            }, 3000);
+        }
+
+        // 初始化
+        window.onload = () => {
+            createStars();
+            createParticles();
+            animateHeartColor();
+        };
+    </script>
+</body>
+</html>
